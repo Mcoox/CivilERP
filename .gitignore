@@ -23,9 +23,11 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# local env files
+# local env files (real connection strings must never be committed)
+.env
 .env*.local
+!.env.example
 
-# prisma / sqlite database (generated locally and in install step)
+# prisma / sqlite database (legacy local dev artifacts)
 /prisma/*.db
 /prisma/*.db-journal

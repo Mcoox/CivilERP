@@ -3,9 +3,8 @@
 A lightweight ERP for civil engineering and construction firms. Track clients,
 projects, budgets, timelines and milestones from a single dashboard.
 
-Built with **Next.js (App Router) + TypeScript**, **Prisma**, **SQLite** and
-**Tailwind CSS**. No external database service is required — everything runs from
-a local SQLite file, which makes the project easy to spin up in any environment.
+Built with **Next.js (App Router) + TypeScript**, **Prisma**, **PostgreSQL** and
+**Tailwind CSS**.
 
 ## Features
 
@@ -22,21 +21,55 @@ a local SQLite file, which makes the project easy to spin up in any environment.
 | ---------- | --------------------------------------- |
 | Framework  | Next.js 15 (App Router), React 19       |
 | Language   | TypeScript                              |
-| Database   | SQLite via Prisma ORM                    |
+| Database   | PostgreSQL via Prisma ORM               |
 | Styling    | Tailwind CSS                            |
 
-## Getting started
+## Deploy online (access it from any PC)
 
-Requires Node.js 20+.
+The app is deployed by connecting this GitHub repository to **Vercel** and
+attaching a hosted **PostgreSQL** database. Once deployed you get a public URL
+you can open from any computer, and every push to GitHub redeploys automatically.
+
+1. Push this repository to GitHub (already done — it lives at
+   `github.com/Mcoox/CivilERP`).
+2. Go to [vercel.com/new](https://vercel.com/new), sign in with GitHub, and
+   **Import** the `CivilERP` repository. Vercel auto-detects Next.js.
+3. Add a PostgreSQL database. The easiest path is Vercel's **Storage →
+   Create Database → Postgres** (or add **Neon** / **Supabase** from the
+   Marketplace). This automatically sets the `DATABASE_URL` environment variable
+   on the project. If you bring your own database, add an environment variable
+   named `DATABASE_URL` with your connection string (use the **pooled** string).
+4. Click **Deploy**. On each build Vercel runs the `vercel-build` script, which
+   generates the Prisma client, applies migrations (`prisma migrate deploy`),
+   seeds demo data and builds the app.
+
+When it finishes you'll have a URL like `https://civilerp.vercel.app` that works
+from any browser on any device. Pushing new commits to the connected branch
+triggers a new deployment automatically.
+
+> Tip: if you prefer to deploy from the command line, install the Vercel CLI
+> (`npm i -g vercel`), run `vercel link`, set `DATABASE_URL` with
+> `vercel env add DATABASE_URL`, then `vercel --prod`.
+
+## Getting started (local development)
+
+Requires Node.js 20+ and PostgreSQL.
 
 ```bash
 # 1. Install dependencies
 npm install
 
-# 2. Generate the Prisma client, create the SQLite DB and seed demo data
+# 2a. If you're inside the Cursor Cloud Agent VM (or any Debian/Ubuntu box),
+#     provision a local Postgres and write a local .env automatically:
+bash scripts/setup-db.sh
+
+# 2b. Otherwise, copy the env template and point DATABASE_URL at your Postgres:
+cp .env.example .env   # then edit DATABASE_URL
+
+# 3. Generate the Prisma client, run migrations and seed demo data
 npm run db:setup
 
-# 3. Start the dev server
+# 4. Start the dev server
 npm run dev
 ```
 
@@ -61,12 +94,15 @@ The app is served at http://localhost:3000.
   budget, location and timeline.
 - **Milestone** — a checklist item belonging to a project.
 
-The database URL is configured in `.env` (`DATABASE_URL="file:./dev.db"`).
+The database connection string is read from the `DATABASE_URL` environment
+variable (see `.env.example`). It is never committed — `.env` is git-ignored.
 
 ## Cloud Agent environment
 
 `.cursor/environment.json` configures the Cursor Cloud Agent environment:
 
-- `install` installs dependencies, generates the Prisma client, applies
-  migrations and seeds demo data.
+- `install` installs dependencies, provisions a local PostgreSQL
+  (`scripts/setup-db.sh`), generates the Prisma client, applies migrations and
+  seeds demo data.
+- `start` re-runs `scripts/setup-db.sh` so PostgreSQL is running on every boot.
 - The `dev` terminal runs `npm run dev` on port 3000.
