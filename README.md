@@ -3,8 +3,45 @@
 A lightweight ERP for civil engineering and construction firms. Track clients,
 projects, budgets, timelines and milestones from a single dashboard.
 
-Built with **Next.js (App Router) + TypeScript**, **Prisma**, **PostgreSQL** and
-**Tailwind CSS**.
+This repository ships **two** builds of the same product:
+
+1. **Static build (`site/`)** — plain HTML/CSS/JS with data stored in the
+   browser (`localStorage`). No server or database. Ideal for hosting on
+   **Netlify**, GitHub Pages, or any static host. See
+   [Static build for Netlify](#static-build-host-on-netlify).
+2. **Full-stack app (repo root)** — **Next.js (App Router) + TypeScript**,
+   **Prisma** and **PostgreSQL**, deployable to Vercel. See
+   [Deploy online (Vercel)](#deploy-online-access-it-from-any-pc).
+
+## Static build (host on Netlify)
+
+The `site/` folder is a completely self-contained static site — open
+`site/index.html` and it works. Data (clients, projects, milestones) is stored
+in the visitor's browser via `localStorage` and seeded with demo data on first
+visit, so there is no backend to run.
+
+### Deploy to Netlify (connected to GitHub)
+
+1. Push this repo to GitHub (already at `github.com/Mcoox/CivilERP`).
+2. Go to [app.netlify.com](https://app.netlify.com) → **Add new site → Import an
+   existing project** and pick this GitHub repository.
+3. Netlify reads `netlify.toml`, which publishes the `site/` folder with no
+   build step. Just click **Deploy**.
+
+You'll get a public URL (e.g. `https://civilerp.netlify.app`) that opens on any
+device. Every push to the connected branch redeploys automatically.
+
+> Prefer drag-and-drop? On the Netlify dashboard choose **Deploy manually** and
+> drop the `site` folder — that's the entire site.
+
+### Run the static build locally
+
+```bash
+cd site
+python3 -m http.server 8000   # then open http://localhost:8000
+```
+
+(Any static file server works — you can also just open `site/index.html`.)
 
 ## Features
 

@@ -1,0 +1,10 @@
+# Netlify configuration for the static CivilERP build.
+#
+# The repository also contains a full Next.js app, so we scope Netlify to the
+# `site/` directory, which is plain static HTML/CSS/JS with no build step.
+# `base = "site"` means Netlify runs from that folder (it has no package.json,
+# so no framework build is triggered) and `publish = "."` serves it as-is.
+[build]
+  base = "site"
+  publish = "."
+  command = "echo 'Static site — no build step required'"
