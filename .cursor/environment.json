@@ -1,0 +1,12 @@
+{
+  "name": "CivilERP",
+  "install": "npm ci && bash scripts/setup-db.sh && npx prisma generate && npx prisma migrate deploy && npx prisma db seed",
+  "start": "bash scripts/setup-db.sh",
+  "terminals": [
+    {
+      "name": "dev",
+      "command": "npm run dev"
+    }
+  ],
+  "ports": [{ "name": "dev", "port": 3000 }]
+}
