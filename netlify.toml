@@ -1,0 +1,5 @@
+# Phambuka GAS ERP is a static site (plain HTML/CSS/JS at the repo root).
+# No build step is required — Netlify just serves the files.
+[build]
+  publish = "."
+  command = ""
